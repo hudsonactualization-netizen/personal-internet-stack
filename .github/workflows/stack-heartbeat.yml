@@ -1,0 +1,17 @@
+name: stack-heartbeat
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Stack heartbeat: $(date -u)" | tee heartbeat.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: heartbeat.txt
